@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المدرسة الوطنية العليا للري</title>
+    <style>
+        :root {
+            --ensh-blue: #0056b3;
+            --ensh-hover: #004494;
+            --bg-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* الهيدر وشعارات الوزارة والمدرسة */
+        header {
+            width: 100%;
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo {
+          width: 200px; /* يمكنك زيادة هذا الرقم حسب رغبتك (مثلاً 180px) */
+    height: auto;
+    max-width: 25%; 
+}
+        .school-names h1 {
+            margin: 5px 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+.instructor-info strong {
+    color: red;
+}
+        .instructor-info {
+            background-color: #eee;
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            color: #555;
+            border-bottom: 2px solid var(--ensh-blue);
+        }
+
+        /* حاوية الأزرار الرئيسية */
+        .container {
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* تصميم القائمة المنسدلة للغة */
+        .lang-select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--ensh-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        /* تصميم الأزرار كما في الصورة */
+        .btn {
+            background-color: var(--ensh-blue);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--ensh-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* فاصل صغير بين المجموعتين */
+        .spacer {
+            height: 15px;
+        }
+
+        /* أيقونات بسيطة محاكية للصورة */
+        .emoji {
+            font-size: 1.2rem;
+        }
+
+        /* تنسيق الأرقام والكلمات العربية */
+        .rtl { direction: rtl; }
+        .ltr { direction: ltr; }
+        .rg-icon {
+    color: #00ccbb; /* اللون الرسمي لـ ResearchGate */
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.btn-contact {
+    background-color: #222 !important; /* لون داكن لتميز زر الاتصال */
+}
+    </style>
+</head>
+<body>
+
+<header>
+<img src="logo_ministry.png" alt="وزارة التعليم العالي" class="logo">    
+    <div class="school-names">
+        <h1>المدرسة الوطنية العليا للري</h1>
+        <h1>École Nationale Supérieure de l'Hydraulique</h1>
+        <h1>National Higher School of Hydraulics</h1>
+    </div>
+
+    <img src="https://www.ensh.dz/wp-content/uploads/2022/02/new-logo-blanc.png" alt="لوجو ENSH" class="logo">
+</header>
+
+<div class="instructor-info">
+    Chargé d’enseignement des TD (rédaction du contenu de l’application) : <strong style="color: red;">Dr. Benbaid Siefeyddine</strong>
+</div>
+
+<div class="container">
+    
+    <select class="lang-select">
+        <option>Français FR 🇫🇷</option>
+        <option>العربية AR 🇩🇿</option>
+        <option>English EN 🇺🇸</option>
+    </select>
+
+    <button class="btn">Semestre 03</button>
+    <button class="btn">Semestre 04</button>
+    <button class="btn">Liste de Présence</button>
+
+    <div class="spacer"></div>
+
+    <button class="btn">Cours <span class="emoji">📄</span></button>
+    <button class="btn">Examens et contrôle continu <span class="emoji">📝</span></button>
+    <button class="btn">Les notes des étudiants <span class="emoji">📊</span></button>
+    <button class="btn">Programme pédagogique <span class="emoji">📋</span></button>
+    <button class="btn">Livre <span class="emoji">📚</span></button>
+    <button class="btn">Videos YouTube <span class="emoji">📺</span></button>
+    <button class="btn" onclick="toggleResearchGate()">Contact 📞</button>
+
+<div id="rg-container" style="display: none; margin-top: 10px; text-align: center;">
+    <a href="https://www.researchgate.net/profile/Seyfeddine-Benabid" target="_blank" class="btn" style="background-color: #00ccbb; text-decoration: none;">
+        <span class="emoji">🔬</span> Click to visit ResearchGate
+    </a>
+</div>
+
+</div>
+
+<script>
+    // وظيفة بسيطة لتغيير التفاعل عند الضغط على الأزرار
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const section = this.innerText;
+            console.log("تم الدخول إلى: " + section);
+            // هنا يمكنك إضافة روابط الانتقال مستقبلاً
+            // window.location.href = "page.html";
+        });
+    });
+    function toggleResearchGate() {
+    var x = document.getElementById("rg-container");
+    if (x.style.display === "none") {
+        x.style.display = "block"; // إظهار الأيقونة والرابط
+    } else {
+        x.style.display = "none";  // إخفاؤها عند الضغط مرة أخرى
+    }
+}
+</script>
+
+</body>
+</html>
